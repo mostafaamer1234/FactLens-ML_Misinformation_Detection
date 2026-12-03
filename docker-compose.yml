@@ -1,0 +1,19 @@
+# docker compose up --build   ->  http://localhost:8000/docs
+# The model is mounted read-only from ./artifacts, so a new `make train` is picked up
+# with `docker compose restart` and no image rebuild. Prediction logs land in ./logs.
+services:
+  api:
+    build: .
+    image: factlens-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      FACTLENS_MODEL: latest
+      FACTLENS_PREDICTION_LOG: /app/logs/predictions.jsonl
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./logs:/app/logs
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped

@@ -1,0 +1,21 @@
+# Keep the build context small: no data, venvs, git history, demo media or legacy artifacts.
+.git
+.venv
+venv
+data
+deliverables
+logs
+reports
+models
+webapp
+api
+analysis
+tests
+.vercel
+.vscode
+.env*
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+*.egg-info
