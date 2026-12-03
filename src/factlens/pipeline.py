@@ -273,8 +273,7 @@ def train_production(cfg: TrainConfig) -> Path:
     ci = bootstrap_ci(y_test, p_test)
 
     tfidf = model.pipeline[0]
-    x_train = tfidf.transform(train["doc"])
-    topics = fit_topics(x_train, tfidf.get_feature_names_out(), y)
+    topics = fit_topics(train["doc"].tolist(), y)
     model.topics = topics
 
     liar = evaluate_liar(model, name, params, clean=True, liar_dir=cfg.liar_dir)

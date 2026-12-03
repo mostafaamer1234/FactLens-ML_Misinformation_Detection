@@ -3,6 +3,8 @@
 Changes from the original (PCA on a densified matrix, K=6 picked by hand, fitted on
 FAKE articles only):
 
+* A separate, smaller TF-IDF (20k terms) and 50 float32 SVD components keep the topic
+  model ~4 MB; reusing the classifier's 200k-term space made the artifact 91 MB.
 * TruncatedSVD (LSA) works on the sparse TF-IDF matrix directly; PCA needed ``.toarray()``
   (~1.8 GB for this data) and centring destroys sparsity.
 * Rows are L2-normalised after SVD, so Euclidean K-Means behaves like cosine
@@ -23,6 +25,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from sklearn.cluster import KMeans
 from sklearn.decomposition import TruncatedSVD
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import normalize
 
@@ -31,6 +34,7 @@ from .config import SEED
 
 @dataclass
 class TopicModel:
+    vectorizer: TfidfVectorizer
     svd: TruncatedSVD
     kmeans: KMeans
     top_terms: dict[int, list[str]]
@@ -42,11 +46,12 @@ class TopicModel:
     def k(self) -> int:
         return int(self.kmeans.n_clusters)
 
-    def _embed(self, x) -> np.ndarray:
-        return normalize(self.svd.transform(x))
+    def _embed(self, docs) -> np.ndarray:
+        return normalize(self.svd.transform(self.vectorizer.transform(docs))).astype(np.float32)
 
-    def assign(self, x) -> np.ndarray:
-        return self.kmeans.predict(self._embed(x))
+    def assign(self, docs) -> np.ndarray:
+        """Cluster id per cleaned document."""
+        return self.kmeans.predict(self._embed(docs))
 
     def describe(self, cluster_id: int) -> dict:
         return {
@@ -60,12 +65,17 @@ class TopicModel:
         return [self.describe(c) for c in range(self.k)]
 
 
-def fit_topics(x, vocab: np.ndarray, labels: np.ndarray, k_range: range = range(4, 13),
-               n_components: int = 100, sample: int = 5000, n_terms: int = 12,
+def fit_topics(docs, labels: np.ndarray, k_range: range = range(4, 13), n_components: int = 50,
+               max_features: int = 20_000, min_df: int = 3, sample: int = 5000, n_terms: int = 12,
                seed: int = SEED) -> TopicModel:
+    vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), max_features=max_features,
+                                 min_df=min_df, max_df=0.5, sublinear_tf=True, dtype=np.float32)
+    x = vectorizer.fit_transform(docs)
+    vocab = vectorizer.get_feature_names_out()
     n_components = min(n_components, x.shape[1] - 1, x.shape[0] - 1)
     svd = TruncatedSVD(n_components=n_components, random_state=seed)
-    z = normalize(svd.fit_transform(x))
+    z = normalize(svd.fit_transform(x)).astype(np.float32)
+    svd.components_ = svd.components_.astype(np.float32)
 
     rng = np.random.default_rng(seed)
     sample_idx = rng.choice(len(z), size=min(sample, len(z)), replace=False)
@@ -87,4 +97,4 @@ def fit_topics(x, vocab: np.ndarray, labels: np.ndarray, k_range: range = range(
         fake_share[c] = round(float(labels[members].mean()), 4) if len(members) else float("nan")
         mean_tfidf = np.asarray(x[members].mean(axis=0)).ravel()
         top_terms[c] = [str(vocab[i]) for i in np.argsort(mean_tfidf)[::-1][:n_terms]]
-    return TopicModel(svd, kmeans, top_terms, sizes, fake_share, {k: round(v, 4) for k, v in scores.items()})
+    return TopicModel(vectorizer, svd, kmeans, top_terms, sizes, fake_share, {k: round(v, 4) for k, v in scores.items()})

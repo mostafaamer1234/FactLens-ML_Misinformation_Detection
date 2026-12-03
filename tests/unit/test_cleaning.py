@@ -31,6 +31,12 @@ def test_outlet_markup_removed():
     assert out.startswith("Big news")
 
 
+def test_bare_links_without_scheme_removed():
+    out = clean_text("Read the statement at bit.ly/2kXyZ and breitbart.com/big-government/2017/x today. U.S. agrees.")
+    assert "bit" not in out and "breitbart" not in out
+    assert out.endswith("U.S. agrees")
+
+
 def test_title_tags_removed():
     assert clean_title(" WATCH: Trump Goes Nuts (VIDEO)") == "Trump Goes Nuts"
     assert clean_title("Factbox: Trump on Twitter") == "Trump on Twitter"

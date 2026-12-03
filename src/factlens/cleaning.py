@@ -28,7 +28,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
-CLEANING_VERSION = "2.0"
+CLEANING_VERSION = "2.1"
 
 _TYPOGRAPHY = str.maketrans(
     {
@@ -63,6 +63,8 @@ _BODY_PATTERNS = [
     r"pic\.twitter\.com/\S+",
     r"https?://\S+",
     r"\bwww\.\S+",
+    # bare links without a scheme: "bit.ly/2xyz", "breitbart.com/big-government/..."
+    r"\b(?:[a-z0-9-]+\.)+(?:ly|com|org|net|gov|co|us|info|io|me)/\S*",
     r"@\w+",
     r"\breuters\b",
     r"\bvia\b",

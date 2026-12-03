@@ -157,7 +157,7 @@ def create_app(model_path: str | Path | None = None, log_path: str | Path | None
         explanation = Explanation(**explain_document(model, doc, req.top_k)) if req.explain else None
         topic = None
         if model.topics is not None:
-            topic = Topic(**model.topics.describe(int(model.topics.assign(tfidf.transform([doc]))[0])))
+            topic = Topic(**model.topics.describe(int(model.topics.assign([doc])[0])))
         version = state.metadata.get("version", "unknown")
         state.logger.log(model_version=version, text=req.text, prob_fake=prob, label=label,
                          n_tokens=stats["n_tokens"], oov_rate=stats["oov_rate"],

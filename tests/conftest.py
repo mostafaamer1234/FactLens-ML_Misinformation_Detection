@@ -64,9 +64,8 @@ def trained_model(synthetic_df):
     folds = cv_folds(df, "stratified", n_splits=3)
     model = fit_calibrated("logreg", {"tfidf__ngram_range": (1, 1), "clf__C": 1.0, "tfidf__min_df": 1},
                            df["doc"].tolist(), df["label"].to_numpy(), folds)
-    tfidf = model.pipeline[0]
-    model.topics = fit_topics(tfidf.transform(df["doc"]), tfidf.get_feature_names_out(), df["label"].to_numpy(),
-                              k_range=range(2, 5), n_components=10, sample=200)
+    model.topics = fit_topics(df["doc"].tolist(), df["label"].to_numpy(), k_range=range(2, 5), n_components=10,
+                              min_df=1, sample=200)
     return model, df
 
 
