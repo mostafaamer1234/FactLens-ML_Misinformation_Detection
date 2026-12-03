@@ -20,7 +20,7 @@ from .data import load_isot, load_liar
 from .dedup import deduplicate
 from .explain import top_features
 from .leakage import audit
-from .metrics import bootstrap_ci, classification_metrics
+from .metrics import bootstrap_ci, classification_metrics, reliability_table
 from .modeling import (
     FactLensModel,
     _sigmoid,
@@ -129,6 +129,7 @@ def evaluate_liar(model: FactLensModel, name: str, params: dict, clean: str | bo
         "label_mapping": "FAKE = pants-fire, false, barely-true; REAL = true, mostly-true; half-true dropped",
         "isot_model_on_all_liar": classification_metrics(y, probs),
         "isot_model_on_liar_test": classification_metrics(y[test_mask], probs[test_mask]),
+        "isot_model_on_liar_test_bootstrap_95ci": bootstrap_ci(y[test_mask], probs[test_mask]),
         "always_fake_on_liar_test": classification_metrics(y[test_mask], np.ones(test_mask.sum())),
         "predicted_fake_rate_all": round(float((probs >= model.threshold).mean()), 4),
     }
@@ -289,6 +290,8 @@ def train_production(cfg: TrainConfig) -> Path:
         "test": test_metrics,
         "test_uncalibrated_sigmoid_of_score": test_metrics_uncal,
         "test_bootstrap_95ci": ci,
+        "test_reliability": {"calibrated": reliability_table(y_test, p_test),
+                             "uncalibrated_sigmoid_of_score": reliability_table(y_test, uncal)},
         "cross_dataset_liar": liar,
         "topics": {"k": topics.k, "silhouette_by_k": topics.silhouette_by_k, "clusters": topics.summary()},
         "top_features": top,
