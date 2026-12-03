@@ -6,3 +6,16 @@ tests
 models/models
 models/data
 .git
+# v2 package and service: not part of the Flask demo. pyproject.toml is ignored so
+# Vercel keeps installing the demo's requirements.txt instead of the factlens package.
+pyproject.toml
+src
+reports
+artifacts
+logs
+Dockerfile
+docker-compose.yml
+.dockerignore
+Makefile
+RESULTS.md
+UPGRADE.md
