@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factlens"
+version = "2.0.0"
+description = "Leakage-audited fake-news style classifier: TF-IDF + linear models, calibrated, explained, served with FastAPI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn==1.9.1",  # pinned: joblib artifacts are only portable within one sklearn version
+    "scipy>=1.13",
+    "joblib>=1.4",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115", "pydantic>=2.7", "uvicorn>=0.30"]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
+
+[project.scripts]
+factlens = "factlens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["data: needs the real ISOT CSVs in data/ (skipped when absent)"]
+filterwarnings = ["ignore::DeprecationWarning:joblib.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["webapp", "api", "analysis", "train_models.py", "text_cleaning.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

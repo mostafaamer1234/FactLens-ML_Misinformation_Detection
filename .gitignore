@@ -9,3 +9,12 @@ __pycache__/
 .vercel
 .env*.local
 .env*
+
+# FactLens v2: generated artifacts, logs and downloaded data (recreate with `make data train`)
+artifacts/
+logs/
+data/external/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
