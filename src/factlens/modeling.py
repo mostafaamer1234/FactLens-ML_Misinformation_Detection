@@ -9,7 +9,9 @@ Candidates (all linear, so explanations stay exact):
   * Complement Naive Bayes, alpha searched; strong, fast baseline for text.
 The TF-IDF n-gram range is searched for each. Grids span two orders of magnitude so the
 selected value is not on the edge (a first run with narrower grids picked the edge). Selection metric: mean CV F1 for FAKE;
-ties within 0.001 go to the earlier (simpler) candidate.
+among configurations within 0.001 of the
+best, the first in a fixed order wins (candidate list order, then ascending C), which
+prefers stronger regularisation when the difference is noise (CV std is ~0.002).
 
 Calibration: the selected pipeline's raw score s(x) (a log-odds-like margin) is mapped
 to a probability with Platt scaling, p = sigmoid(a * s + b), where a and b are fitted on

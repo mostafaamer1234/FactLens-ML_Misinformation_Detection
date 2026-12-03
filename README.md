@@ -1,197 +1,142 @@
-# **FactLens: Misinformation Detection**
+# FactLens: leakage-audited fake-news style classifier
 
 ![CI](https://github.com/mostafaamer1234/FactLens-ML_Misinformation_Detection/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-**Try it: [factlens-mostafa.vercel.app](https://factlens-mostafa.vercel.app)**. Paste an article and FactLens marks up the words pushing it toward wire-style reporting or fake-news style in place, with a verdict, topic cluster and an honest trust note. The leakage study is at [/about](https://factlens-mostafa.vercel.app/about).
+FactLens classifies news articles as FAKE or REAL with TF-IDF features and a linear
+model, explains every prediction word by word, and groups articles into K-Means topic
+clusters. Its main lesson is about evaluation: on the popular Kaggle/ISOT dataset a
+model scores ~99% by recognising the *publisher* (every REAL article is a Reuters wire
+story), not by judging the content. This repo measures that shortcut, removes what can
+be removed, and reports honest numbers, including a cross-dataset test where the model
+is close to chance.
 
+- **[RESULTS.md](RESULTS.md)**: every measured number, before vs after the leakage fixes.
+- **[UPGRADE.md](UPGRADE.md)**: what changed and why, tradeoffs, and how to explain it.
+- **Live demo (earlier Flask model):** [factlens-mostafa.vercel.app](https://factlens-mostafa.vercel.app)
 
+## Headline numbers
 
-## **Overview**
+HEADLINE_TABLE
 
-FactLens is a machine learning algorithm hosted in a web application designed to detect misinformation in online articles, journals, and research papers. It combines a supervised fake-news classifier with an unsupervised rumor-theme extractor to provide users with a detailed analysis of any input text. It is served as a Flask web app, displaying a text box where the user can input an article's text, then displaying whether it is real or fake, the model's probabilities, and top keywords.
+The in-dataset score stays high because Reuters and the partisan sites write
+differently; cleaning removes markup and typography fingerprints, not writing style.
+The cross-dataset row is the one to quote when asked whether this detects misinformation.
 
-Users can paste article text into the interface, and FactLens returns:
-
-* Probability that the article is **real** or **fake**
-* Cluster themes extracted from the text
-* Cluster sizes
-* Top terms characterizing each theme
-
----
-
-## **Significance**
-
-Information online is not guaranteed to be factual. FactLens addresses this issue by:
-
-* Automatically detecting text that is likely false
-* Identifying rumor clusters and themes
-* Displaying meaningful probabilities and explanations
-
-This tool can be used by students, teachers, researchers, or anyone who wants to quickly fact-check information.
-
----
-
-## **Project Structure**
+## Pipeline
 
 ```
-FactLens/
-│
-├── Data/          # Dataset files (.csv from Kaggle)
-├── Models/        # Saved ML models
-├── Webapp/        # Frontend + backend
-│   ├── static/    # UI logic, JS, CSS
-│   └── template/  # HTML frontend
-│
-├── app.py         # Main Flask API
-└── train_models.py# ML pipeline for classifier + clustering
+data/Fake.csv, data/True.csv (Git LFS)          data/external/liar (downloaded, sha256-checked)
+        |                                                   |
+ data.load_isot        schema check, quarantine bad rows    |
+ cleaning.build_document  strip datelines, credits, embeds, |
+                        tags, typography (title and body    |
+                        cleaned separately)                 |
+ dedup.deduplicate     exact hash + MinHash LSH near-dups,  |
+                        BEFORE any split                    |
+ splits.holdout        month-grouped (headline) / stratified|
+ leakage.audit         cue-only, rule and metadata baselines|
+ modeling.select_model LogReg / linear SVM / ComplementNB x |
+                        n-gram x regularisation, 5-fold     |
+                        month-grouped CV                    |
+ modeling.fit_platt    calibration on out-of-fold scores    |
+ metrics               acc, P, R, F1, macro-F1, ROC-AUC,    |
+                        PR-AUC, Brier, ECE, bootstrap CIs --+--> cross-dataset evaluation
+ explain / topics      exact per-word contributions; LSA + K-Means topics
+ registry              artifacts/<version>/ model + card + metrics + reference stats + sha256
+ api / monitoring      FastAPI, input limits, hashed prediction log, drift (PSI, OOV, length)
 ```
 
-The Flask server runs via `app.py` at:
-
-```
-http://127.0.0.1:8000
-```
-
----
-
-## **Machine Learning Approach**
-
-### **Fake News Classification (Supervised ML)**
-
-Uses **TF-IDF** + **Logistic Regression** with hyperparameter tuning (GridSearchCV).
-
-### **Rumor Theme Clustering (Unsupervised ML)**
-
-Uses **TF-IDF**, **PCA**, and **K-Means (K=6)** to identify themes in misinformation.
-
----
-
-## **Clustering & Analysis**
-
-### **Dimensionality Reduction**
-
-* PCA used to reduce feature dimensionality
-* Preserves important patterns in the data
-
-### **Clustering**
-
-* Implemented **K-Means (K=6)**
-* Groups similar text claims and misinformation patterns
-
-### **Output**
-
-* Identifies common patterns in misinformation
-* Provides additional context alongside fake/real classification
-
-### **Illustration**
-
-```
-Original Data → PCA Reduction → K-Means Clustered Data
-```
-
----
-
-## **Model Performance**
-
-### **Evaluation Metrics**
-
-* **Validation Accuracy:** 99%
-* **Test Accuracy:** 99.14%
-* **Precision (Fake class):** 0.9942
-* **Recall:** 0.9893
-* **F1-score:** 0.9917
-
-### **Confusion Matrix**
-
-| Actual \ Predicted | REAL | FAKE |
-| ------------------ | ---- | ---- |
-| **REAL**           | 3192 | 20   |
-| **FAKE**           | 37   | 3405 |
-
-These results indicate extremely strong model performance, with very low misclassification rates for both classes.
-
----
-
-## **Data Collection**
-
-Dataset sourced from:
-**Kaggle Fake and Real News Dataset**
-[https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset](https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset)
-
-Files stored under `/data/`.
-
----
-
-## **Data Preprocessing & Feature Engineering**
-
-### **Preprocessing Steps**
-
-* Filling missing fields
-* Merging title + text when needed
-* Removing low-quality elements
-* TF-IDF vectorization
-
-### **Feature Engineering**
-
-**For Classification:**
-
-* TF-IDF with N-grams to capture richer context
-
-**For Clustering:**
-
-* TF-IDF vectors
-* PCA for dimensionality reduction
-
----
-
-## **Model Development**
-
-### **Supervised Fake News Classifier**
-
-* TF-IDF vectorization
-* Logistic Regression
-* Optimized via **GridSearchCV**
-* Output includes probabilities for both real/fake
-
-### **Unsupervised Clustering**
-
-* TF-IDF → PCA → K-Means
-* Extracted keywords help identify misinformation themes
-
----
-
-## **Conclusion**
-
-FactLens demonstrates an effective approach to combating misinformation by combining supervised classification with unsupervised clustering. The app analyzes article text, predicts whether it is real or fake, and highlights underlying themes.
-
-**Future Improvements:**
-
-* Larger and more diverse datasets
-
-
-
-
-## Honest evaluation: what the 99% really measures
-
-The Kaggle/ISOT fake-news dataset has a known shortcut. Nearly every REAL article is from Reuters and opens with a dateline like `WASHINGTON (Reuters) -`, while FAKE articles carry other outlets' boilerplate. `analysis/leakage_study.py` measures how much that matters (macro-F1; exact duplicates removed first):
-
-| Setup | Macro-F1 |
-|---|---|
-| Original: TF-IDF + logistic regression on raw text | 0.994 |
-| **Shortcut: a single rule, "no `(Reuters)` in the text means fake"** | **0.995** |
-| Same model, publisher cues removed | 0.987 |
-| Cues-removed model on unseen claims (LIAR / PolitiFact, n=9,128) | 0.491 |
-| Trivial baseline on LIAR: always predict fake | 0.356 |
-| Reference: same model trained and tested on LIAR | 0.613 |
-
-What this shows:
-- **The 99% largely reflects outlet style, not truthfulness.** A one-line rule beats the model, and the top "real" features were `reuters`, `said` and `washington reuters`.
-- **Training and inference now strip publisher artifacts** (`text_cleaning.py`), so prepending a Reuters dateline cannot change a prediction. A test enforces this.
-- **On a different source of claims the model falls to 0.49 macro-F1**, only modestly above always guessing "fake". In-domain accuracy on ISOT says little about real-world misinformation detection. Cross-dataset training or a transformer model fine-tuned on multiple sources would be the next step.
+## Quickstart
 
 ```bash
-python analysis/leakage_study.py --liar path/to/liar_dataset   # LIAR: https://www.cs.ucsb.edu/~william/data/liar_dataset.zip
-pytest -q tests
+make venv          # .venv with the package (+ API and dev extras) and the demo's requirements
+make data          # git lfs pull (ISOT) + download LIAR
+make train         # model selection, calibration, evaluation -> artifacts/<version>/
+make audit         # leakage audit -> reports/leakage_audit.{json,md}
+make experiments   # before/after ablation -> reports/experiments.{json,md}
+make test          # full suite; no data or network needed
+make serve         # http://127.0.0.1:8000/docs
 ```
+
+Without `make`: `pip install -e ".[api,dev]"`, then `factlens train`, `factlens audit`,
+`factlens experiments --use-selected`, `factlens serve`. Seeds are fixed (`SEED = 42`).
+`make train` with `--n-jobs 4` takes a few minutes on a laptop; `--n-jobs 1` about 15.
+
+## API
+
+```bash
+curl -s localhost:8000/predict -H 'content-type: application/json' \
+  -d '{"title": "Senate passes budget", "text": "Lawmakers approved the spending plan on Tuesday ...", "top_k": 5}'
+```
+
+Response: `label`, calibrated `prob_fake`, `threshold`, `model_version`, an exact
+explanation (`toward_fake` / `toward_real` term contributions to the log-odds, summing
+with `intercept` to `logit`), the nearest `topic` with its share of FAKE articles in
+training, `warnings` (short input, unfamiliar vocabulary) and a `disclaimer`.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | 200 with model version, or 503 if no model loaded |
+| `GET /model` | model card, test and cross-dataset metrics, checksum |
+| `POST /predict` | one article (text <= 50,000 chars, title <= 1,000) |
+| `POST /predict/batch` | up to 32 articles |
+| `GET /monitoring/drift` | PSI of scores, OOV rate, length vs the training reference |
+
+Bodies over 512 KB get 413; invalid fields 422; text with no scorable words 422.
+
+## Docker
+
+```bash
+make train && docker build -t factlens-api . && docker run -p 8000:8000 factlens-api
+docker compose up --build     # mounts ./artifacts read-only and writes ./logs
+```
+
+The image bakes in `artifacts/` when present and still builds without it (then mount a
+model). It runs as a non-root user with a health check.
+
+## Monitoring
+
+Each prediction appends a JSON line to `logs/predictions.jsonl` with a SHA-256 of the
+input (never the text), length, out-of-vocabulary rate, score and latency.
+`factlens drift` (or `GET /monitoring/drift`) compares recent predictions with reference
+statistics saved at training time: score PSI (0.1 warn, 0.25 alert), mean OOV rate vs
+the training 95th percentile, and median length vs the training 5-95% range.
+
+## Tests
+
+`pytest -q` runs unit tests for every pipeline step, leakage regression tests (a
+synthetic dataset whose only signal is publisher cues must fall to chance after
+cleaning; predictions must not change when a dateline, credit line, embed or curly
+quotes are added), API contract and limit tests, artifact checksum tests, and the
+legacy demo tests. Checks against the real CSVs run only when `data/` holds them.
+CI runs lint, the suite and a Docker build.
+
+## Repository layout
+
+```
+src/factlens/      the package (data, cleaning, dedup, leakage, splits, modeling, metrics,
+                   explain, topics, registry, monitoring, pipeline, api, cli)
+tests/             unit/, api/, legacy/ (Flask demo)
+reports/           generated metrics, audit and ablation (committed, small)
+artifacts/         trained models (gitignored; `make train`)
+webapp/, api/, models/, text_cleaning.py, vercel.json, requirements.txt
+                   the original Flask demo deployed on Vercel (unchanged)
+train_models.py, analysis/leakage_study.py
+                   the original trainer and the Nov-2026 leakage study (kept for reference)
+```
+
+## Data
+
+- **ISOT / Kaggle "Fake and Real News"**, 23,481 FAKE and 21,417 REAL articles,
+  2015-2018 US politics ([Kaggle](https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset));
+  stored here with Git LFS.
+- **LIAR** (Wang, 2017), 12.8k PolitiFact statements; binary mapping: pants-fire, false,
+  barely-true -> FAKE; true, mostly-true -> REAL; half-true dropped. Downloaded by
+  `factlens download-liar` from the authors' public URL.
+
+## Credits
+
+Originally a two-person course project (CMPSC 445) by Avik Bhuiyan and Mostafa Amer.
+The leakage audit and this production upgrade are by Mostafa Amer.
