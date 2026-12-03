@@ -59,11 +59,11 @@ def explain_document(model: FactLensModel, doc: str, top_k: int = 8) -> dict:
     order = np.argsort(contrib)
     toward_fake = [
         {"term": vocab[x.indices[i]], "contribution": round(float(contrib[i]), 4)}
-        for i in order[::-1][:top_k] if contrib[i] > 0
+        for i in order[::-1][:top_k] if round(float(contrib[i]), 4) > 0
     ]
     toward_real = [
         {"term": vocab[x.indices[i]], "contribution": round(float(contrib[i]), 4)}
-        for i in order[:top_k] if contrib[i] < 0
+        for i in order[:top_k] if round(float(contrib[i]), 4) < 0
     ]
     return {
         "intercept": round(float(intercept), 4),

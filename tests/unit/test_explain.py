@@ -34,3 +34,10 @@ def test_top_features_point_the_right_way(trained_model):
     assert fake_terms & {"shocking", "outrage", "destroy", "liberal", "exposed", "insane", "disgusting", "caught", "lies", "slams"}
     assert real_terms & {"officials", "ministry", "statement", "parliament", "negotiations", "quarterly", "agency"}
     assert all(t["weight"] > 0 for t in top["fake"]) and all(t["weight"] < 0 for t in top["real"])
+
+
+def test_listed_contributions_are_never_zero(trained_model):
+    model, df = trained_model
+    exp = explain_document(model, df["doc"].iloc[1], top_k=500)
+    assert all(t["contribution"] > 0 for t in exp["toward_fake"])
+    assert all(t["contribution"] < 0 for t in exp["toward_real"])
