@@ -190,7 +190,7 @@ with a confidence interval that includes chance, and the model card says exactly
 - *What would you do next?* Train on several sources (ISOT + LIAR + FakeNewsNet) with
   source-held-out evaluation, try a fine-tuned transformer judged by cross-dataset
   macro-F1, and reframe the product as claim extraction + evidence retrieval.
-- *Rillet link.* Same trap in finance data: a field that separates classes because of
+- *Finance-data link.* Same trap in finance data: a field that separates classes because of
   how data was collected (a vendor ID only on one transaction type, an ERP export
   format). Same remedy: cue-only baselines, group-aware splits (by customer or
   period), and a test on a new customer's data.
