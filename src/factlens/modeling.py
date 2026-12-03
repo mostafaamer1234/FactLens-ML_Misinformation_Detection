@@ -7,7 +7,8 @@ Candidates (all linear, so explanations stay exact):
   * logistic regression (L2), C searched;
   * linear SVM (hinge loss), C searched; no native probabilities;
   * Complement Naive Bayes, alpha searched; strong, fast baseline for text.
-The TF-IDF n-gram range is searched for each. Selection metric: mean CV F1 for FAKE;
+The TF-IDF n-gram range is searched for each. Grids span two orders of magnitude so the
+selected value is not on the edge (a first run with narrower grids picked the edge). Selection metric: mean CV F1 for FAKE;
 ties within 0.001 go to the earlier (simpler) candidate.
 
 Calibration: the selected pipeline's raw score s(x) (a log-odds-like margin) is mapped
@@ -64,15 +65,15 @@ def candidates() -> dict[str, tuple[object, dict]]:
     return {
         "logreg": (
             LogisticRegression(max_iter=5000, random_state=SEED),
-            {**ngram_grid, "clf__C": [1.0, 4.0, 16.0]},
+            {**ngram_grid, "clf__C": [1.0, 4.0, 16.0, 64.0, 256.0]},
         ),
         "linear_svm": (
             LinearSVC(random_state=SEED),
-            {**ngram_grid, "clf__C": [0.1, 0.4, 1.6]},
+            {**ngram_grid, "clf__C": [0.1, 0.4, 1.6, 6.4, 25.6]},
         ),
         "complement_nb": (
             ComplementNB(),
-            {**ngram_grid, "clf__alpha": [0.03, 0.1, 0.3]},
+            {**ngram_grid, "clf__alpha": [0.003, 0.01, 0.03, 0.1, 0.3]},
         ),
     }
 

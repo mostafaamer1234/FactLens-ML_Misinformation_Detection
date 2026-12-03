@@ -10,7 +10,7 @@ def test_model_selection_ranks_all_candidates(synthetic_df):
     folds = cv_folds(df, "grouped", n_splits=3)
     sel = select_model(df["doc"].tolist(), df["label"].to_numpy(), folds, n_jobs=1)
     assert set(sel.leaderboard["model"]) == {"logreg", "linear_svm", "complement_nb"}
-    assert len(sel.leaderboard) == 18
+    assert len(sel.leaderboard) == 30
     best = sel.leaderboard["cv_f1_mean"].max()
     assert sel.best_name in sel.leaderboard.loc[sel.leaderboard["cv_f1_mean"] >= best - 1e-3, "model"].tolist()
     assert {"cv_roc_auc_mean", "cv_pr_auc_mean", "cv_accuracy_mean"} <= set(sel.leaderboard.columns)
