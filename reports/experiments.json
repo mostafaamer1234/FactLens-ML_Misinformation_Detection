@@ -1,0 +1,1307 @@
+{
+  "model": {
+    "name": "linear_svm",
+    "params": {
+      "clf__C": 1.6,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    }
+  },
+  "conditions": {
+    "A. original: raw text, no dedup, random split": {
+      "rows": 44255,
+      "dedup": null,
+      "train_rows": 35404,
+      "test_rows": 8851,
+      "test": {
+        "n": 8851,
+        "fake_prevalence": 0.5161,
+        "accuracy": 0.9983052762399729,
+        "precision": 0.9986856516976998,
+        "recall": 0.998029772329247,
+        "f1": 0.9983576042921275,
+        "macro_f1": 0.9983035541591341,
+        "roc_auc": 0.9999499098991532,
+        "pr_auc": 0.9999553514379497,
+        "brier": 0.0014986223726471241,
+        "log_loss": 0.006382290831079563,
+        "ece": 0.001101457462433635,
+        "confusion": {
+          "tn": 4277,
+          "fp": 6,
+          "fn": 9,
+          "tp": 4559
+        }
+      },
+      "test_bootstrap_95ci": {
+        "f1": [
+          0.9974,
+          0.9991
+        ],
+        "macro_f1": [
+          0.9973,
+          0.9991
+        ],
+        "roc_auc": [
+          0.9999,
+          1.0
+        ]
+      },
+      "cue_baselines": {
+        "rule: no \"(Reuters)\" -> FAKE": {
+          "n": 8851,
+          "fake_prevalence": 0.5161,
+          "accuracy": 0.9954807366399276,
+          "precision": 0.9917463075586447,
+          "recall": 0.9995621716287215,
+          "f1": 0.9956389010030527,
+          "macro_f1": 0.9954747846164149,
+          "roc_auc": 0.9953449429238634,
+          "pr_auc": 0.9915380560560885,
+          "brier": 0.004519263360072308,
+          "log_loss": 0.06243692614641102,
+          "ece": 0.0045573042594057025,
+          "confusion": {
+            "tn": 4245,
+            "fp": 38,
+            "fn": 2,
+            "tp": 4566
+          }
+        },
+        "rule: no bare ALL-CAPS dateline (no agency) -> FAKE": {
+          "n": 8851,
+          "fake_prevalence": 0.5161,
+          "accuracy": 0.5154219862162468,
+          "precision": 0.5157751894153568,
+          "recall": 0.9984676007005254,
+          "f1": 0.6801879054507494,
+          "macro_f1": 0.340326998635419,
+          "roc_auc": 0.4993505409526442,
+          "pr_auc": 0.515775686964423,
+          "brier": 0.48457801378375326,
+          "log_loss": 6.694693180995131,
+          "ece": 0.48455322562422326,
+          "confusion": {
+            "tn": 1,
+            "fp": 4282,
+            "fn": 7,
+            "tp": 4561
+          }
+        },
+        "cue-only logistic regression (20 style features)": {
+          "n": 8851,
+          "fake_prevalence": 0.5161,
+          "accuracy": 0.9997740368319964,
+          "precision": 0.999562363238512,
+          "recall": 1.0,
+          "f1": 0.9997811337272926,
+          "macro_f1": 0.9997737989981629,
+          "roc_auc": 0.9999994377641742,
+          "pr_auc": 0.9999994728212939,
+          "brier": 0.00033529515125925257,
+          "log_loss": 0.0013828809307838055,
+          "ece": 0.0008955259292735058,
+          "confusion": {
+            "tn": 4281,
+            "fp": 2,
+            "fn": 0,
+            "tp": 4568
+          }
+        },
+        "metadata: subject column only": {
+          "n": 8851,
+          "fake_prevalence": 0.5161,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "macro_f1": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 1.5600372558915977e-06,
+          "log_loss": 0.001108706227830005,
+          "ece": 0.001148390012427969,
+          "confusion": {
+            "tn": 4283,
+            "fp": 0,
+            "fn": 0,
+            "tp": 4568
+          }
+        },
+        "metadata: publication date only (depth-4 tree)": {
+          "n": 8851,
+          "fake_prevalence": 0.5161,
+          "accuracy": 0.7440967122359056,
+          "precision": 0.6952025767079166,
+          "recall": 0.8977670753064798,
+          "f1": 0.7836056176554886,
+          "macro_f1": 0.7352720555450906,
+          "roc_auc": 0.7938779572071069,
+          "pr_auc": 0.7651232305160997,
+          "brier": 0.1754694808095607,
+          "log_loss": 0.521655187945961,
+          "ece": 0.005354807366399287,
+          "confusion": {
+            "tn": 2485,
+            "fp": 1798,
+            "fn": 467,
+            "tp": 4101
+          }
+        }
+      },
+      "liar": {
+        "n_all": 10198,
+        "n_test": 1016,
+        "label_mapping": "FAKE = pants-fire, false, barely-true; REAL = true, mostly-true; half-true dropped",
+        "isot_model_on_all_liar": {
+          "n": 10198,
+          "fake_prevalence": 0.5559,
+          "accuracy": 0.5545204942145519,
+          "precision": 0.5570068853786958,
+          "recall": 0.9703651437643324,
+          "f1": 0.7077516886458668,
+          "macro_f1": 0.38562187606896514,
+          "roc_auc": 0.5547761021551749,
+          "pr_auc": 0.6072541869131999,
+          "brier": 0.40074116774820173,
+          "log_loss": 1.931742682189582,
+          "ece": 0.38722029809766617,
+          "confusion": {
+            "tn": 154,
+            "fp": 4375,
+            "fn": 168,
+            "tp": 5501
+          }
+        },
+        "isot_model_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.5393700787401575,
+          "precision": 0.544806517311609,
+          "recall": 0.9622302158273381,
+          "f1": 0.6957087126137841,
+          "macro_f1": 0.3741701457805763,
+          "roc_auc": 0.5401157335001564,
+          "pr_auc": 0.5928492928520233,
+          "brier": 0.41708359238180315,
+          "log_loss": 1.991432055890275,
+          "ece": 0.4064267716535433,
+          "confusion": {
+            "tn": 13,
+            "fp": 447,
+            "fn": 21,
+            "tp": 535
+          }
+        },
+        "always_fake_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.547244094488189,
+          "precision": 0.547244094488189,
+          "recall": 1.0,
+          "f1": 0.7073791348600509,
+          "macro_f1": 0.35368956743002544,
+          "roc_auc": 0.5,
+          "pr_auc": 0.547244094488189,
+          "brier": 0.452755905511811,
+          "log_loss": 6.255054540010448,
+          "ece": 0.4528,
+          "confusion": {
+            "tn": 0,
+            "fp": 460,
+            "fn": 0,
+            "tp": 556
+          }
+        },
+        "predicted_fake_rate_all": 0.9684,
+        "liar_trained_same_pipeline_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.6003937007874016,
+          "precision": 0.6348920863309353,
+          "recall": 0.6348920863309353,
+          "f1": 0.6348920863309353,
+          "macro_f1": 0.5967938692524242,
+          "roc_auc": 0.6426258992805756,
+          "pr_auc": 0.6818103814033919,
+          "brier": 0.23451390829906757,
+          "log_loss": 0.6618378851670302,
+          "ece": 0.041209350393700786,
+          "confusion": {
+            "tn": 257,
+            "fp": 203,
+            "fn": 203,
+            "tp": 353
+          }
+        }
+      },
+      "top_real_terms": [
+        "reuters",
+        "said",
+        "washington reuters",
+        "reuters president",
+        "president donald",
+        "wednesday",
+        "york reuters",
+        "nov",
+        "washington",
+        "tuesday"
+      ],
+      "top_fake_terms": [
+        "video",
+        "read",
+        "featured image",
+        "president trump",
+        "featured",
+        "image",
+        "just",
+        "breaking",
+        "gop",
+        "obama"
+      ],
+      "seconds": 113.1
+    },
+    "B. + exact & near-duplicate removal": {
+      "rows": 38272,
+      "dedup": {
+        "rows_in": 44255,
+        "exact_duplicates_removed": 5878,
+        "near_duplicates_removed": 103,
+        "label_conflict_rows_removed": 2,
+        "rows_out": 38272,
+        "threshold": 0.8
+      },
+      "train_rows": 30617,
+      "test_rows": 7655,
+      "test": {
+        "n": 7655,
+        "fake_prevalence": 0.4543,
+        "accuracy": 0.9962116263879817,
+        "precision": 0.996830884471334,
+        "recall": 0.9948246118458884,
+        "f1": 0.995826737660095,
+        "macro_f1": 0.996179126514535,
+        "roc_auc": 0.9998657039570044,
+        "pr_auc": 0.9998474024566456,
+        "brier": 0.002952953346759969,
+        "log_loss": 0.011891346616992454,
+        "ece": 0.0018174003919006843,
+        "confusion": {
+          "tn": 4166,
+          "fp": 11,
+          "fn": 18,
+          "tp": 3460
+        }
+      },
+      "test_bootstrap_95ci": {
+        "f1": [
+          0.9942,
+          0.9973
+        ],
+        "macro_f1": [
+          0.9947,
+          0.9975
+        ],
+        "roc_auc": [
+          0.9998,
+          1.0
+        ]
+      },
+      "cue_baselines": {
+        "rule: no \"(Reuters)\" -> FAKE": {
+          "n": 7655,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.9954278249510125,
+          "precision": 0.9905956112852664,
+          "recall": 0.9994249568717654,
+          "f1": 0.9949906970087306,
+          "macro_f1": 0.9953927412713963,
+          "roc_auc": 0.995762274940551,
+          "pr_auc": 0.9902872432317938,
+          "brier": 0.0045721750489875895,
+          "log_loss": 0.0631679280903476,
+          "ece": 0.004579699542782478,
+          "confusion": {
+            "tn": 4144,
+            "fp": 33,
+            "fn": 2,
+            "tp": 3476
+          }
+        },
+        "rule: no bare ALL-CAPS dateline (no agency) -> FAKE": {
+          "n": 7655,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.4543435662965382,
+          "precision": 0.4543435662965382,
+          "recall": 1.0,
+          "f1": 0.6248091260217372,
+          "macro_f1": 0.3124045630108686,
+          "roc_auc": 0.5,
+          "pr_auc": 0.4543435662965382,
+          "brier": 0.5456564337034618,
+          "log_loss": 7.538522675179409,
+          "ece": 0.5457000000000001,
+          "confusion": {
+            "tn": 0,
+            "fp": 4177,
+            "fn": 0,
+            "tp": 3478
+          }
+        },
+        "cue-only logistic regression (20 style features)": {
+          "n": 7655,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.9994774657086871,
+          "precision": 0.9991379310344828,
+          "recall": 0.9997124784358827,
+          "f1": 0.9994251221615407,
+          "macro_f1": 0.9994730974792378,
+          "roc_auc": 0.9999951127529203,
+          "pr_auc": 0.9999940792482883,
+          "brier": 0.00039596197271710235,
+          "log_loss": 0.0018694342500880376,
+          "ece": 0.0008298889614630861,
+          "confusion": {
+            "tn": 4174,
+            "fp": 3,
+            "fn": 1,
+            "tp": 3477
+          }
+        },
+        "metadata: subject column only": {
+          "n": 7655,
+          "fake_prevalence": 0.4543,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "macro_f1": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 3.633346063667706e-06,
+          "log_loss": 0.0013604032836233783,
+          "ece": 0.001381737426518636,
+          "confusion": {
+            "tn": 4177,
+            "fp": 0,
+            "fn": 0,
+            "tp": 3478
+          }
+        },
+        "metadata: publication date only (depth-4 tree)": {
+          "n": 7655,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.72527759634226,
+          "precision": 0.6406793533865357,
+          "recall": 0.9002300172512938,
+          "f1": 0.7485953377166766,
+          "macro_f1": 0.7228937811693534,
+          "roc_auc": 0.7917339236760689,
+          "pr_auc": 0.7181227536698063,
+          "brier": 0.17608075771685977,
+          "log_loss": 0.5215248492234814,
+          "ece": 0.006959046374918344,
+          "confusion": {
+            "tn": 2421,
+            "fp": 1756,
+            "fn": 347,
+            "tp": 3131
+          }
+        }
+      },
+      "liar": {
+        "n_all": 10198,
+        "n_test": 1016,
+        "label_mapping": "FAKE = pants-fire, false, barely-true; REAL = true, mostly-true; half-true dropped",
+        "isot_model_on_all_liar": {
+          "n": 10198,
+          "fake_prevalence": 0.5559,
+          "accuracy": 0.5555010786428711,
+          "precision": 0.5586776859504132,
+          "recall": 0.9539601340624448,
+          "f1": 0.7046713140921232,
+          "macro_f1": 0.40325699645561186,
+          "roc_auc": 0.5576478561689487,
+          "pr_auc": 0.6069751851535375,
+          "brier": 0.3866386176181842,
+          "log_loss": 1.749986430840166,
+          "ece": 0.36708626201215927,
+          "confusion": {
+            "tn": 257,
+            "fp": 4272,
+            "fn": 261,
+            "tp": 5408
+          }
+        },
+        "isot_model_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.5413385826771654,
+          "precision": 0.5464876033057852,
+          "recall": 0.9514388489208633,
+          "f1": 0.6942257217847769,
+          "macro_f1": 0.3884514435695538,
+          "roc_auc": 0.5436385674069439,
+          "pr_auc": 0.5906977186456808,
+          "brier": 0.40347924552624737,
+          "log_loss": 1.7990240276098726,
+          "ece": 0.3878257874015748,
+          "confusion": {
+            "tn": 21,
+            "fp": 439,
+            "fn": 27,
+            "tp": 529
+          }
+        },
+        "always_fake_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.547244094488189,
+          "precision": 0.547244094488189,
+          "recall": 1.0,
+          "f1": 0.7073791348600509,
+          "macro_f1": 0.35368956743002544,
+          "roc_auc": 0.5,
+          "pr_auc": 0.547244094488189,
+          "brier": 0.452755905511811,
+          "log_loss": 6.255054540010448,
+          "ece": 0.4528,
+          "confusion": {
+            "tn": 0,
+            "fp": 460,
+            "fn": 0,
+            "tp": 556
+          }
+        },
+        "predicted_fake_rate_all": 0.9492,
+        "liar_trained_same_pipeline_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.6003937007874016,
+          "precision": 0.6348920863309353,
+          "recall": 0.6348920863309353,
+          "f1": 0.6348920863309353,
+          "macro_f1": 0.5967938692524242,
+          "roc_auc": 0.6426258992805756,
+          "pr_auc": 0.6818103814033919,
+          "brier": 0.23451390829906757,
+          "log_loss": 0.6618378851670302,
+          "ece": 0.041209350393700786,
+          "confusion": {
+            "tn": 257,
+            "fp": 203,
+            "fn": 203,
+            "tp": 353
+          }
+        }
+      },
+      "top_real_terms": [
+        "reuters",
+        "said",
+        "washington reuters",
+        "president donald",
+        "reuters president",
+        "york reuters",
+        "tuesday",
+        "nov",
+        "washington",
+        "wednesday"
+      ],
+      "top_fake_terms": [
+        "video",
+        "read",
+        "featured image",
+        "image",
+        "featured",
+        "president trump",
+        "just",
+        "gop",
+        "breaking",
+        "obama"
+      ],
+      "seconds": 116.9
+    },
+    "C0. + legacy Nov-2026 cleaner (strip_artifacts)": {
+      "rows": 38265,
+      "dedup": {
+        "rows_in": 44255,
+        "exact_duplicates_removed": 5882,
+        "near_duplicates_removed": 106,
+        "label_conflict_rows_removed": 2,
+        "rows_out": 38265,
+        "threshold": 0.8
+      },
+      "train_rows": 30612,
+      "test_rows": 7653,
+      "test": {
+        "n": 7653,
+        "fake_prevalence": 0.4543,
+        "accuracy": 0.9916372664314648,
+        "precision": 0.9916450590607894,
+        "recall": 0.9899338510209951,
+        "f1": 0.9907887161773172,
+        "macro_f1": 0.9915656909434085,
+        "roc_auc": 0.9991743774359585,
+        "pr_auc": 0.9985173295559888,
+        "brier": 0.006687706883333917,
+        "log_loss": 0.027566764378410075,
+        "ece": 0.00154914412648636,
+        "confusion": {
+          "tn": 4147,
+          "fp": 29,
+          "fn": 35,
+          "tp": 3442
+        }
+      },
+      "test_bootstrap_95ci": {
+        "f1": [
+          0.9884,
+          0.9931
+        ],
+        "macro_f1": [
+          0.9893,
+          0.9937
+        ],
+        "roc_auc": [
+          0.9985,
+          0.9996
+        ]
+      },
+      "cue_baselines": {
+        "rule: no \"(Reuters)\" -> FAKE": {
+          "n": 7653,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.45433163465307724,
+          "precision": 0.45433163465307724,
+          "recall": 1.0,
+          "f1": 0.6247978436657682,
+          "macro_f1": 0.3123989218328841,
+          "roc_auc": 0.5,
+          "pr_auc": 0.45433163465307724,
+          "brier": 0.5456683653469228,
+          "log_loss": 7.538687516913685,
+          "ece": 0.5457000000000001,
+          "confusion": {
+            "tn": 0,
+            "fp": 4176,
+            "fn": 0,
+            "tp": 3477
+          }
+        },
+        "rule: no bare ALL-CAPS dateline (no agency) -> FAKE": {
+          "n": 7653,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.4540702992290605,
+          "precision": 0.4541889949026271,
+          "recall": 0.999424791486914,
+          "f1": 0.6245506829618979,
+          "macro_f1": 0.31227534148094893,
+          "roc_auc": 0.499712395743457,
+          "pr_auc": 0.45418907695022587,
+          "brier": 0.5459297007709395,
+          "log_loss": 7.542297998962023,
+          "ece": 0.5459186985495885,
+          "confusion": {
+            "tn": 0,
+            "fp": 4176,
+            "fn": 2,
+            "tp": 3475
+          }
+        },
+        "cue-only logistic regression (20 style features)": {
+          "n": 7653,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.9922906049915066,
+          "precision": 0.9930755914598961,
+          "recall": 0.9899338510209951,
+          "f1": 0.9915022324643525,
+          "macro_f1": 0.9922236739267835,
+          "roc_auc": 0.9992729314807652,
+          "pr_auc": 0.999224910454282,
+          "brier": 0.0066344517562377725,
+          "log_loss": 0.027441658731654408,
+          "ece": 0.0012499542663007778,
+          "confusion": {
+            "tn": 4152,
+            "fp": 24,
+            "fn": 35,
+            "tp": 3442
+          }
+        },
+        "metadata: subject column only": {
+          "n": 7653,
+          "fake_prevalence": 0.4543,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "macro_f1": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 3.5968637062413426e-06,
+          "log_loss": 0.0013581804095460178,
+          "ece": 0.0013817326538612517,
+          "confusion": {
+            "tn": 4176,
+            "fp": 0,
+            "fn": 0,
+            "tp": 3477
+          }
+        },
+        "metadata: publication date only (depth-4 tree)": {
+          "n": 7653,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.725859140206455,
+          "precision": 0.6411463664278403,
+          "recall": 0.9007765314926661,
+          "f1": 0.7491030853862712,
+          "macro_f1": 0.7234858744903707,
+          "roc_auc": 0.7920119846126212,
+          "pr_auc": 0.7184833327223549,
+          "brier": 0.1758143816977486,
+          "log_loss": 0.5209285683910235,
+          "ece": 0.007200392003136024,
+          "confusion": {
+            "tn": 2423,
+            "fp": 1753,
+            "fn": 345,
+            "tp": 3132
+          }
+        }
+      },
+      "liar": {
+        "n_all": 10198,
+        "n_test": 1016,
+        "label_mapping": "FAKE = pants-fire, false, barely-true; REAL = true, mostly-true; half-true dropped",
+        "isot_model_on_all_liar": {
+          "n": 10198,
+          "fake_prevalence": 0.5559,
+          "accuracy": 0.5619729358697784,
+          "precision": 0.5757881462799496,
+          "recall": 0.8054330569765391,
+          "f1": 0.671519964703287,
+          "macro_f1": 0.5071591290340034,
+          "roc_auc": 0.5607477707508979,
+          "pr_auc": 0.6091298077708727,
+          "brier": 0.3458941769911195,
+          "log_loss": 1.3602588953872017,
+          "ece": 0.2954847813296725,
+          "confusion": {
+            "tn": 1165,
+            "fp": 3364,
+            "fn": 1103,
+            "tp": 4566
+          }
+        },
+        "isot_model_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.5531496062992126,
+          "precision": 0.5645569620253165,
+          "recall": 0.802158273381295,
+          "f1": 0.662704309063893,
+          "macro_f1": 0.5004483644444829,
+          "roc_auc": 0.551356740694401,
+          "pr_auc": 0.5996792512583474,
+          "brier": 0.3564664715190097,
+          "log_loss": 1.389401815849893,
+          "ece": 0.30809940944881886,
+          "confusion": {
+            "tn": 116,
+            "fp": 344,
+            "fn": 110,
+            "tp": 446
+          }
+        },
+        "always_fake_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.547244094488189,
+          "precision": 0.547244094488189,
+          "recall": 1.0,
+          "f1": 0.7073791348600509,
+          "macro_f1": 0.35368956743002544,
+          "roc_auc": 0.5,
+          "pr_auc": 0.547244094488189,
+          "brier": 0.452755905511811,
+          "log_loss": 6.255054540010448,
+          "ece": 0.4528,
+          "confusion": {
+            "tn": 0,
+            "fp": 460,
+            "fn": 0,
+            "tp": 556
+          }
+        },
+        "predicted_fake_rate_all": 0.7776,
+        "liar_trained_same_pipeline_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.6003937007874016,
+          "precision": 0.6348920863309353,
+          "recall": 0.6348920863309353,
+          "f1": 0.6348920863309353,
+          "macro_f1": 0.5967938692524242,
+          "roc_auc": 0.6426258992805756,
+          "pr_auc": 0.6818103814033919,
+          "brier": 0.23451390829906757,
+          "log_loss": 0.6618378851670302,
+          "ece": 0.041209350393700786,
+          "confusion": {
+            "tn": 257,
+            "fp": 203,
+            "fn": 203,
+            "tp": 353
+          }
+        }
+      },
+      "top_real_terms": [
+        "said",
+        "president donald",
+        "wednesday",
+        "tuesday",
+        "thursday",
+        "nov",
+        "friday",
+        "president barack",
+        "republican",
+        "monday"
+      ],
+      "top_fake_terms": [
+        "video",
+        "read",
+        "gop",
+        "just",
+        "breaking",
+        "president trump",
+        "obama",
+        "watch",
+        "mr",
+        "sen"
+      ],
+      "seconds": 129.9
+    },
+    "C. + cleaning v2 (this upgrade)": {
+      "rows": 38268,
+      "dedup": {
+        "rows_in": 44255,
+        "exact_duplicates_removed": 5879,
+        "near_duplicates_removed": 106,
+        "label_conflict_rows_removed": 2,
+        "rows_out": 38268,
+        "threshold": 0.8
+      },
+      "train_rows": 30614,
+      "test_rows": 7654,
+      "test": {
+        "n": 7654,
+        "fake_prevalence": 0.4543,
+        "accuracy": 0.9868042853409982,
+        "precision": 0.9870167339873053,
+        "recall": 0.9838941616335922,
+        "f1": 0.9854529742186374,
+        "macro_f1": 0.9866894279341842,
+        "roc_auc": 0.9988709966496204,
+        "pr_auc": 0.9987874983234634,
+        "brier": 0.009559952406714547,
+        "log_loss": 0.03668021058803321,
+        "ece": 0.002853004964724322,
+        "confusion": {
+          "tn": 4132,
+          "fp": 45,
+          "fn": 56,
+          "tp": 3421
+        }
+      },
+      "test_bootstrap_95ci": {
+        "f1": [
+          0.9827,
+          0.988
+        ],
+        "macro_f1": [
+          0.9841,
+          0.989
+        ],
+        "roc_auc": [
+          0.9984,
+          0.9993
+        ]
+      },
+      "cue_baselines": {
+        "rule: no \"(Reuters)\" -> FAKE": {
+          "n": 7654,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.4542722759341521,
+          "precision": 0.4542722759341521,
+          "recall": 1.0,
+          "f1": 0.6247417123349205,
+          "macro_f1": 0.31237085616746024,
+          "roc_auc": 0.5,
+          "pr_auc": 0.4542722759341521,
+          "brier": 0.5457277240658479,
+          "log_loss": 7.539507587862342,
+          "ece": 0.5457000000000001,
+          "confusion": {
+            "tn": 0,
+            "fp": 4177,
+            "fn": 0,
+            "tp": 3477
+          }
+        },
+        "rule: no bare ALL-CAPS dateline (no agency) -> FAKE": {
+          "n": 7654,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.4542722759341521,
+          "precision": 0.4542722759341521,
+          "recall": 1.0,
+          "f1": 0.6247417123349205,
+          "macro_f1": 0.31237085616746024,
+          "roc_auc": 0.5,
+          "pr_auc": 0.4542722759341521,
+          "brier": 0.5457277240658479,
+          "log_loss": 7.539507587862342,
+          "ece": 0.5457000000000001,
+          "confusion": {
+            "tn": 0,
+            "fp": 4177,
+            "fn": 0,
+            "tp": 3477
+          }
+        },
+        "cue-only logistic regression (20 style features)": {
+          "n": 7654,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.8285863600731643,
+          "precision": 0.770692673168292,
+          "recall": 0.8863963186655163,
+          "f1": 0.8245050829320493,
+          "macro_f1": 0.8284936037745027,
+          "roc_auc": 0.9173897569231068,
+          "pr_auc": 0.8890052820373071,
+          "brier": 0.11781171648282074,
+          "log_loss": 0.37950479933314835,
+          "ece": 0.026551306506401858,
+          "confusion": {
+            "tn": 3260,
+            "fp": 917,
+            "fn": 395,
+            "tp": 3082
+          }
+        },
+        "metadata: subject column only": {
+          "n": 7654,
+          "fake_prevalence": 0.4543,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "macro_f1": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 3.625623263807346e-06,
+          "log_loss": 0.001360724206034813,
+          "ece": 0.0013817089103736815,
+          "confusion": {
+            "tn": 4177,
+            "fp": 0,
+            "fn": 0,
+            "tp": 3477
+          }
+        },
+        "metadata: publication date only (depth-4 tree)": {
+          "n": 7654,
+          "fake_prevalence": 0.4543,
+          "accuracy": 0.7253723543245362,
+          "precision": 0.6406793533865357,
+          "recall": 0.9004889272361231,
+          "f1": 0.7486848397895743,
+          "macro_f1": 0.7229887332588425,
+          "roc_auc": 0.7914481834833909,
+          "pr_auc": 0.7175823343288602,
+          "brier": 0.17610019572914792,
+          "log_loss": 0.5214513863615926,
+          "ece": 0.0069975698980924836,
+          "confusion": {
+            "tn": 2421,
+            "fp": 1756,
+            "fn": 346,
+            "tp": 3131
+          }
+        }
+      },
+      "liar": {
+        "n_all": 10198,
+        "n_test": 1016,
+        "label_mapping": "FAKE = pants-fire, false, barely-true; REAL = true, mostly-true; half-true dropped",
+        "isot_model_on_all_liar": {
+          "n": 10198,
+          "fake_prevalence": 0.5559,
+          "accuracy": 0.5526573838007452,
+          "precision": 0.5671153146598763,
+          "recall": 0.8250132298465338,
+          "f1": 0.6721759126185686,
+          "macro_f1": 0.48408178346977815,
+          "roc_auc": 0.5507399814316714,
+          "pr_auc": 0.603527084971893,
+          "brier": 0.35084148112706537,
+          "log_loss": 1.3466914670838916,
+          "ece": 0.30405838399686214,
+          "confusion": {
+            "tn": 959,
+            "fp": 3570,
+            "fn": 992,
+            "tp": 4677
+          }
+        },
+        "isot_model_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.5265748031496063,
+          "precision": 0.5450180072028812,
+          "recall": 0.8165467625899281,
+          "f1": 0.6537077033837293,
+          "macro_f1": 0.45282585791270447,
+          "roc_auc": 0.5343994369721614,
+          "pr_auc": 0.5890696928732979,
+          "brier": 0.3687243309462623,
+          "log_loss": 1.393558914045843,
+          "ece": 0.33021860236220474,
+          "confusion": {
+            "tn": 81,
+            "fp": 379,
+            "fn": 102,
+            "tp": 454
+          }
+        },
+        "always_fake_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.547244094488189,
+          "precision": 0.547244094488189,
+          "recall": 1.0,
+          "f1": 0.7073791348600509,
+          "macro_f1": 0.35368956743002544,
+          "roc_auc": 0.5,
+          "pr_auc": 0.547244094488189,
+          "brier": 0.452755905511811,
+          "log_loss": 6.255054540010448,
+          "ece": 0.4528,
+          "confusion": {
+            "tn": 0,
+            "fp": 460,
+            "fn": 0,
+            "tp": 556
+          }
+        },
+        "predicted_fake_rate_all": 0.8087,
+        "liar_trained_same_pipeline_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.6003937007874016,
+          "precision": 0.6348920863309353,
+          "recall": 0.6348920863309353,
+          "f1": 0.6348920863309353,
+          "macro_f1": 0.5967938692524242,
+          "roc_auc": 0.6426258992805756,
+          "pr_auc": 0.681811924822312,
+          "brier": 0.23451416561285007,
+          "log_loss": 0.661838377124144,
+          "ece": 0.041207480314960625,
+          "confusion": {
+            "tn": 257,
+            "fp": 203,
+            "fn": 203,
+            "tp": 353
+          }
+        }
+      },
+      "top_real_terms": [
+        "said",
+        "president donald",
+        "edt",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "president barack",
+        "nov",
+        "est",
+        "friday"
+      ],
+      "top_fake_terms": [
+        "gop",
+        "president trump",
+        "just",
+        "obama",
+        "watch",
+        "sen",
+        "mr",
+        "hillary",
+        "america",
+        "rep"
+      ],
+      "seconds": 178.2
+    },
+    "D. + month-grouped split (headline)": {
+      "rows": 38268,
+      "dedup": {
+        "rows_in": 44255,
+        "exact_duplicates_removed": 5879,
+        "near_duplicates_removed": 106,
+        "label_conflict_rows_removed": 2,
+        "rows_out": 38268,
+        "threshold": 0.8
+      },
+      "train_rows": 30828,
+      "test_rows": 7440,
+      "test": {
+        "n": 7440,
+        "fake_prevalence": 0.4032,
+        "accuracy": 0.988978494623656,
+        "precision": 0.9869826435246996,
+        "recall": 0.9856666666666667,
+        "f1": 0.986324216144096,
+        "macro_f1": 0.9885470698009989,
+        "roc_auc": 0.999058933933934,
+        "pr_auc": 0.998720692238101,
+        "brier": 0.009280109664524652,
+        "log_loss": 0.035169032893719775,
+        "ece": 0.0027503225806451833,
+        "confusion": {
+          "tn": 4401,
+          "fp": 39,
+          "fn": 43,
+          "tp": 2957
+        }
+      },
+      "test_bootstrap_95ci": {
+        "f1": [
+          0.9831,
+          0.9891
+        ],
+        "macro_f1": [
+          0.9859,
+          0.991
+        ],
+        "roc_auc": [
+          0.9987,
+          0.9994
+        ]
+      },
+      "cue_baselines": {
+        "rule: no \"(Reuters)\" -> FAKE": {
+          "n": 7440,
+          "fake_prevalence": 0.4032,
+          "accuracy": 0.4032258064516129,
+          "precision": 0.4032258064516129,
+          "recall": 1.0,
+          "f1": 0.5747126436781609,
+          "macro_f1": 0.28735632183908044,
+          "roc_auc": 0.5,
+          "pr_auc": 0.4032258064516129,
+          "brier": 0.5967741935483871,
+          "log_loss": 8.244740574897202,
+          "ece": 0.5968,
+          "confusion": {
+            "tn": 0,
+            "fp": 4440,
+            "fn": 0,
+            "tp": 3000
+          }
+        },
+        "rule: no bare ALL-CAPS dateline (no agency) -> FAKE": {
+          "n": 7440,
+          "fake_prevalence": 0.4032,
+          "accuracy": 0.4032258064516129,
+          "precision": 0.4032258064516129,
+          "recall": 1.0,
+          "f1": 0.5747126436781609,
+          "macro_f1": 0.28735632183908044,
+          "roc_auc": 0.5,
+          "pr_auc": 0.4032258064516129,
+          "brier": 0.5967741935483871,
+          "log_loss": 8.244740574897202,
+          "ece": 0.5968,
+          "confusion": {
+            "tn": 0,
+            "fp": 4440,
+            "fn": 0,
+            "tp": 3000
+          }
+        },
+        "cue-only logistic regression (20 style features)": {
+          "n": 7440,
+          "fake_prevalence": 0.4032,
+          "accuracy": 0.8282258064516129,
+          "precision": 0.734221980413493,
+          "recall": 0.8996666666666666,
+          "f1": 0.8085680047932894,
+          "macro_f1": 0.8263951676818715,
+          "roc_auc": 0.9243414414414415,
+          "pr_auc": 0.8834058250718333,
+          "brier": 0.11414826439974113,
+          "log_loss": 0.3581917466855767,
+          "ece": 0.04397166666666667,
+          "confusion": {
+            "tn": 3463,
+            "fp": 977,
+            "fn": 301,
+            "tp": 2699
+          }
+        },
+        "metadata: subject column only": {
+          "n": 7440,
+          "fake_prevalence": 0.4032,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "macro_f1": 1.0,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "brier": 3.7785400774497854e-06,
+          "log_loss": 0.0013910909465780208,
+          "ece": 0.0014016129032258205,
+          "confusion": {
+            "tn": 4440,
+            "fp": 0,
+            "fn": 0,
+            "tp": 3000
+          }
+        },
+        "metadata: publication date only (depth-4 tree)": {
+          "n": 7440,
+          "fake_prevalence": 0.4032,
+          "accuracy": 0.7595430107526882,
+          "precision": 0.6528654380207018,
+          "recall": 0.862,
+          "f1": 0.7429966958770292,
+          "macro_f1": 0.7585421666024874,
+          "roc_auc": 0.8138731606606607,
+          "pr_auc": 0.6977911438397714,
+          "brier": 0.1622569913319894,
+          "log_loss": 0.49048404975125204,
+          "ece": 0.023673548387096774,
+          "confusion": {
+            "tn": 3065,
+            "fp": 1375,
+            "fn": 414,
+            "tp": 2586
+          }
+        }
+      },
+      "liar": {
+        "n_all": 10198,
+        "n_test": 1016,
+        "label_mapping": "FAKE = pants-fire, false, barely-true; REAL = true, mostly-true; half-true dropped",
+        "isot_model_on_all_liar": {
+          "n": 10198,
+          "fake_prevalence": 0.5559,
+          "accuracy": 0.5501078642871151,
+          "precision": 0.5669184103008543,
+          "recall": 0.8077262303757277,
+          "f1": 0.6662301760512149,
+          "macro_f1": 0.4881526820105699,
+          "roc_auc": 0.5461908694409376,
+          "pr_auc": 0.6008171550523236,
+          "brier": 0.34830318905413954,
+          "log_loss": 1.2968944605147488,
+          "ece": 0.2981053147676015,
+          "confusion": {
+            "tn": 1031,
+            "fp": 3498,
+            "fn": 1090,
+            "tp": 4579
+          }
+        },
+        "isot_model_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.5275590551181102,
+          "precision": 0.5464547677261614,
+          "recall": 0.8039568345323741,
+          "f1": 0.6506550218340611,
+          "macro_f1": 0.46058586957964454,
+          "roc_auc": 0.5357835470753831,
+          "pr_auc": 0.5942398039771639,
+          "brier": 0.36104078941540935,
+          "log_loss": 1.322269714414251,
+          "ece": 0.31931407480314955,
+          "confusion": {
+            "tn": 89,
+            "fp": 371,
+            "fn": 109,
+            "tp": 447
+          }
+        },
+        "always_fake_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.547244094488189,
+          "precision": 0.547244094488189,
+          "recall": 1.0,
+          "f1": 0.7073791348600509,
+          "macro_f1": 0.35368956743002544,
+          "roc_auc": 0.5,
+          "pr_auc": 0.547244094488189,
+          "brier": 0.452755905511811,
+          "log_loss": 6.255054540010448,
+          "ece": 0.4528,
+          "confusion": {
+            "tn": 0,
+            "fp": 460,
+            "fn": 0,
+            "tp": 556
+          }
+        },
+        "predicted_fake_rate_all": 0.792,
+        "liar_trained_same_pipeline_on_liar_test": {
+          "n": 1016,
+          "fake_prevalence": 0.5472,
+          "accuracy": 0.6003937007874016,
+          "precision": 0.6348920863309353,
+          "recall": 0.6348920863309353,
+          "f1": 0.6348920863309353,
+          "macro_f1": 0.5967938692524242,
+          "roc_auc": 0.6426258992805756,
+          "pr_auc": 0.681811924822312,
+          "brier": 0.23451416561285007,
+          "log_loss": 0.661838377124144,
+          "ece": 0.041207480314960625,
+          "confusion": {
+            "tn": 257,
+            "fp": 203,
+            "fn": 203,
+            "tp": 353
+          }
+        }
+      },
+      "top_real_terms": [
+        "said",
+        "president donald",
+        "wednesday",
+        "edt",
+        "tuesday",
+        "thursday",
+        "est",
+        "friday",
+        "president barack",
+        "nov"
+      ],
+      "top_fake_terms": [
+        "gop",
+        "president trump",
+        "just",
+        "obama",
+        "watch",
+        "mr",
+        "sen",
+        "rep",
+        "hillary",
+        "america"
+      ],
+      "seconds": 94.3
+    }
+  }
+}

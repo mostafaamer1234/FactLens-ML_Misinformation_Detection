@@ -1,0 +1,512 @@
+{
+  "dataset": {
+    "validation": [
+      {
+        "source": "Fake.csv",
+        "rows_in": 23481,
+        "rows_out": 22839,
+        "dropped": {
+          "empty body (title only)": 630,
+          "body longer than 50000 chars": 2,
+          "unparseable date": 10
+        }
+      },
+      {
+        "source": "True.csv",
+        "rows_in": 21417,
+        "rows_out": 21416,
+        "dropped": {
+          "empty body (title only)": 1
+        }
+      }
+    ],
+    "dropped_short_after_cleaning": 0,
+    "cleaning": "2.2",
+    "dedup": {
+      "rows_in": 44255,
+      "exact_duplicates_removed": 5879,
+      "near_duplicates_removed": 106,
+      "label_conflict_rows_removed": 2,
+      "rows_out": 38268,
+      "threshold": 0.8
+    },
+    "rows": 38268,
+    "label_counts": {
+      "FAKE": 17385,
+      "REAL": 20883
+    }
+  },
+  "split": "month-grouped holdout",
+  "raw_text": {
+    "baselines": {
+      "rule: no \"(Reuters)\" -> FAKE": {
+        "n": 7440,
+        "fake_prevalence": 0.4032,
+        "accuracy": 0.9966397849462365,
+        "precision": 0.9917355371900827,
+        "recall": 1.0,
+        "f1": 0.995850622406639,
+        "macro_f1": 0.996513679356905,
+        "roc_auc": 0.9971846846846847,
+        "pr_auc": 0.9917355371900827,
+        "brier": 0.003360215053763441,
+        "log_loss": 0.04642408319248598,
+        "ece": 0.0033746639784946134,
+        "confusion": {
+          "tn": 4415,
+          "fp": 25,
+          "fn": 0,
+          "tp": 3000
+        }
+      },
+      "rule: no bare ALL-CAPS dateline (no agency) -> FAKE": {
+        "n": 7440,
+        "fake_prevalence": 0.4032,
+        "accuracy": 0.4025537634408602,
+        "precision": 0.40279833176375623,
+        "recall": 0.998,
+        "f1": 0.5739480494584491,
+        "macro_f1": 0.28719889542857246,
+        "roc_auc": 0.49911261261261264,
+        "pr_auc": 0.4027991867131319,
+        "brier": 0.5974462365591398,
+        "log_loss": 8.254025191535622,
+        "ece": 0.5974445295698924,
+        "confusion": {
+          "tn": 1,
+          "fp": 4439,
+          "fn": 6,
+          "tp": 2994
+        }
+      },
+      "cue-only logistic regression (20 style features)": {
+        "n": 7440,
+        "fake_prevalence": 0.4032,
+        "accuracy": 0.9995967741935484,
+        "precision": 0.9993335554815062,
+        "recall": 0.9996666666666667,
+        "f1": 0.9995000833194467,
+        "macro_f1": 0.9995811037162612,
+        "roc_auc": 0.9999986486486487,
+        "pr_auc": 0.9999980106433912,
+        "brier": 0.0003841336473685257,
+        "log_loss": 0.00165684175945347,
+        "ece": 0.0008081586021505155,
+        "confusion": {
+          "tn": 4438,
+          "fp": 2,
+          "fn": 1,
+          "tp": 2999
+        }
+      },
+      "metadata: subject column only": {
+        "n": 7440,
+        "fake_prevalence": 0.4032,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "macro_f1": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 3.7785400774497854e-06,
+        "log_loss": 0.0013910909465780208,
+        "ece": 0.0014016129032258205,
+        "confusion": {
+          "tn": 4440,
+          "fp": 0,
+          "fn": 0,
+          "tp": 3000
+        }
+      },
+      "metadata: publication date only (depth-4 tree)": {
+        "n": 7440,
+        "fake_prevalence": 0.4032,
+        "accuracy": 0.7595430107526882,
+        "precision": 0.6528654380207018,
+        "recall": 0.862,
+        "f1": 0.7429966958770292,
+        "macro_f1": 0.7585421666024874,
+        "roc_auc": 0.8138731606606607,
+        "pr_auc": 0.6977911438397714,
+        "brier": 0.1622569913319894,
+        "log_loss": 0.49048404975125204,
+        "ece": 0.023673548387096774,
+        "confusion": {
+          "tn": 3065,
+          "fp": 1375,
+          "fn": 414,
+          "tp": 2586
+        }
+      }
+    },
+    "cue_prevalence": {
+      "reuters_paren": {
+        "FAKE": 0.0004,
+        "REAL": 0.9921
+      },
+      "agency_dateline": {
+        "FAKE": 0.0,
+        "REAL": 0.9847
+      },
+      "caps_dateline": {
+        "FAKE": 0.0013,
+        "REAL": 0.0
+      },
+      "curly_quotes": {
+        "FAKE": 0.5284,
+        "REAL": 0.5142
+      },
+      "nbsp": {
+        "FAKE": 0.0006,
+        "REAL": 0.0507
+      },
+      "glued_sentence": {
+        "FAKE": 0.8969,
+        "REAL": 0.0051
+      },
+      "glued_year": {
+        "FAKE": 0.2185,
+        "REAL": 0.0
+      },
+      "source_link": {
+        "FAKE": 0.0001,
+        "REAL": 0.0046
+      },
+      "broken_contraction": {
+        "FAKE": 0.7869,
+        "REAL": 0.1066
+      },
+      "featured_image": {
+        "FAKE": 0.4693,
+        "REAL": 0.0
+      },
+      "credit_line": {
+        "FAKE": 0.4292,
+        "REAL": 0.0001
+      },
+      "url": {
+        "FAKE": 0.1456,
+        "REAL": 0.0019
+      },
+      "handle": {
+        "FAKE": 0.2705,
+        "REAL": 0.0131
+      },
+      "pic_twitter": {
+        "FAKE": 0.1539,
+        "REAL": 0.0
+      },
+      "via": {
+        "FAKE": 0.5531,
+        "REAL": 0.0219
+      },
+      "media_tag": {
+        "FAKE": 0.3787,
+        "REAL": 0.0033
+      },
+      "said_on_weekday": {
+        "FAKE": 0.0074,
+        "REAL": 0.3651
+      }
+    },
+    "label_pure_tokens": [
+      {
+        "token": "reuters",
+        "docs": 16597,
+        "share_fake": 0.0108
+      },
+      {
+        "token": "featured",
+        "docs": 6784,
+        "share_fake": 0.9892
+      },
+      {
+        "token": "getty",
+        "docs": 3380,
+        "share_fake": 0.9997
+      },
+      {
+        "token": "pic",
+        "docs": 2290,
+        "share_fake": 0.9996
+      },
+      {
+        "token": "https",
+        "docs": 2040,
+        "share_fake": 1.0
+      },
+      {
+        "token": "screenshot",
+        "docs": 809,
+        "share_fake": 0.9963
+      },
+      {
+        "token": "screengrab",
+        "docs": 503,
+        "share_fake": 0.998
+      },
+      {
+        "token": "flickr",
+        "docs": 500,
+        "share_fake": 1.0
+      },
+      {
+        "token": "km",
+        "docs": 487,
+        "share_fake": 0.0185
+      },
+      {
+        "token": "hilarious",
+        "docs": 431,
+        "share_fake": 0.993
+      },
+      {
+        "token": "ass",
+        "docs": 426,
+        "share_fake": 0.9812
+      },
+      {
+        "token": "21wire",
+        "docs": 422,
+        "share_fake": 1.0
+      },
+      {
+        "token": "somodevilla",
+        "docs": 386,
+        "share_fake": 1.0
+      },
+      {
+        "token": "cops",
+        "docs": 377,
+        "share_fake": 0.9814
+      },
+      {
+        "token": "2017the",
+        "docs": 362,
+        "share_fake": 1.0
+      },
+      {
+        "token": "myanmar",
+        "docs": 329,
+        "share_fake": 0.0061
+      },
+      {
+        "token": "factbox",
+        "docs": 317,
+        "share_fake": 0.0
+      },
+      {
+        "token": "shi",
+        "docs": 317,
+        "share_fake": 0.0189
+      }
+    ]
+  },
+  "cleaned_text": {
+    "baselines": {
+      "rule: no \"(Reuters)\" -> FAKE": {
+        "n": 7440,
+        "fake_prevalence": 0.4032,
+        "accuracy": 0.4032258064516129,
+        "precision": 0.4032258064516129,
+        "recall": 1.0,
+        "f1": 0.5747126436781609,
+        "macro_f1": 0.28735632183908044,
+        "roc_auc": 0.5,
+        "pr_auc": 0.4032258064516129,
+        "brier": 0.5967741935483871,
+        "log_loss": 8.244740574897202,
+        "ece": 0.5968,
+        "confusion": {
+          "tn": 0,
+          "fp": 4440,
+          "fn": 0,
+          "tp": 3000
+        }
+      },
+      "rule: no bare ALL-CAPS dateline (no agency) -> FAKE": {
+        "n": 7440,
+        "fake_prevalence": 0.4032,
+        "accuracy": 0.4032258064516129,
+        "precision": 0.4032258064516129,
+        "recall": 1.0,
+        "f1": 0.5747126436781609,
+        "macro_f1": 0.28735632183908044,
+        "roc_auc": 0.5,
+        "pr_auc": 0.4032258064516129,
+        "brier": 0.5967741935483871,
+        "log_loss": 8.244740574897202,
+        "ece": 0.5968,
+        "confusion": {
+          "tn": 0,
+          "fp": 4440,
+          "fn": 0,
+          "tp": 3000
+        }
+      },
+      "cue-only logistic regression (20 style features)": {
+        "n": 7440,
+        "fake_prevalence": 0.4032,
+        "accuracy": 0.8282258064516129,
+        "precision": 0.734221980413493,
+        "recall": 0.8996666666666666,
+        "f1": 0.8085680047932894,
+        "macro_f1": 0.8263951676818715,
+        "roc_auc": 0.9243414414414415,
+        "pr_auc": 0.8834058250718333,
+        "brier": 0.11414826439974113,
+        "log_loss": 0.3581917466855767,
+        "ece": 0.04397166666666667,
+        "confusion": {
+          "tn": 3463,
+          "fp": 977,
+          "fn": 301,
+          "tp": 2699
+        }
+      },
+      "metadata: subject column only": {
+        "n": 7440,
+        "fake_prevalence": 0.4032,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "macro_f1": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "brier": 3.7785400774497854e-06,
+        "log_loss": 0.0013910909465780208,
+        "ece": 0.0014016129032258205,
+        "confusion": {
+          "tn": 4440,
+          "fp": 0,
+          "fn": 0,
+          "tp": 3000
+        }
+      },
+      "metadata: publication date only (depth-4 tree)": {
+        "n": 7440,
+        "fake_prevalence": 0.4032,
+        "accuracy": 0.7595430107526882,
+        "precision": 0.6528654380207018,
+        "recall": 0.862,
+        "f1": 0.7429966958770292,
+        "macro_f1": 0.7585421666024874,
+        "roc_auc": 0.8138731606606607,
+        "pr_auc": 0.6977911438397714,
+        "brier": 0.1622569913319894,
+        "log_loss": 0.49048404975125204,
+        "ece": 0.023673548387096774,
+        "confusion": {
+          "tn": 3065,
+          "fp": 1375,
+          "fn": 414,
+          "tp": 2586
+        }
+      }
+    },
+    "cue_prevalence": {
+      "reuters_paren": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "agency_dateline": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "caps_dateline": {
+        "FAKE": 0.0001,
+        "REAL": 0.0
+      },
+      "curly_quotes": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "nbsp": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "glued_sentence": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "glued_year": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "source_link": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "broken_contraction": {
+        "FAKE": 0.8061,
+        "REAL": 0.3063
+      },
+      "featured_image": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "credit_line": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "url": {
+        "FAKE": 0.0004,
+        "REAL": 0.0001
+      },
+      "handle": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "pic_twitter": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "via": {
+        "FAKE": 0.0,
+        "REAL": 0.0
+      },
+      "media_tag": {
+        "FAKE": 0.013,
+        "REAL": 0.0019
+      },
+      "said_on_weekday": {
+        "FAKE": 0.0074,
+        "REAL": 0.3652
+      }
+    },
+    "label_pure_tokens": [
+      {
+        "token": "km",
+        "docs": 487,
+        "share_fake": 0.0185
+      },
+      {
+        "token": "hilarious",
+        "docs": 433,
+        "share_fake": 0.9931
+      },
+      {
+        "token": "ass",
+        "docs": 426,
+        "share_fake": 0.9812
+      },
+      {
+        "token": "cops",
+        "docs": 376,
+        "share_fake": 0.9814
+      },
+      {
+        "token": "myanmar",
+        "docs": 329,
+        "share_fake": 0.0061
+      },
+      {
+        "token": "shi",
+        "docs": 316,
+        "share_fake": 0.0158
+      }
+    ]
+  }
+}
