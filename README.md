@@ -18,7 +18,18 @@ is close to chance.
 
 ## Headline numbers
 
-HEADLINE_TABLE
+| Evaluation | Result |
+|---|---|
+| Original README (raw text, duplicates, random split) | accuracy 0.9914, F1 0.9917 |
+| One-line rule "no `(Reuters)` in the text -> FAKE", raw text | macro-F1 0.9965 |
+| Same rule after cleaning (equals always-FAKE) | macro-F1 0.2874 |
+| Cue-only model (20 style features), raw -> cleaned | macro-F1 0.9996 -> 0.8264 |
+| **This model, in-dataset** (cleaned, deduplicated, unseen months, n=7440) | **F1 0.9863, ROC-AUC 0.9991**, Brier 0.0093 |
+| **This model on LIAR** (PolitiFact claims, n=1016) | **macro-F1 0.4606, ROC-AUC 0.5358** (95% CI [0.4989, 0.5708]) |
+| LIAR baselines: always-FAKE / same pipeline trained on LIAR | macro-F1 0.3537 / 0.5968 |
+
+Selected model: `linear_svm` `{'clf__C': 1.6, 'tfidf__ngram_range': [1, 2]}` (from logistic regression, linear SVM and
+Complement NB, 5-fold month-grouped CV), Platt-calibrated.
 
 The in-dataset score stays high because Reuters and the partisan sites write
 differently; cleaning removes markup and typography fingerprints, not writing style.
@@ -62,7 +73,7 @@ make serve         # http://127.0.0.1:8000/docs
 
 Without `make`: `pip install -e ".[api,dev]"`, then `factlens train`, `factlens audit`,
 `factlens experiments --use-selected`, `factlens serve`. Seeds are fixed (`SEED = 42`).
-`make train` with `--n-jobs 4` takes a few minutes on a laptop; `--n-jobs 1` about 15.
+`make train` runs the grid search on 4 workers by default; single-threaded it took about 15 minutes on a laptop.
 
 ## API
 
