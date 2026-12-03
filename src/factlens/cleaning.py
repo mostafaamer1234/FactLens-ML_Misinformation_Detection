@@ -28,7 +28,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
-CLEANING_VERSION = "2.1"
+CLEANING_VERSION = "2.2"
 
 _TYPOGRAPHY = str.maketrans(
     {
@@ -53,12 +53,14 @@ _BODY_PATTERNS = [
     r"reuters has not edited the statements or confirmed their accuracy\.?",
     r"\(bullet points are converted from[^)]*\)",
     # tweet embeds: "- Donald J. Trump (@realDonaldTrump) June 5, 2017"
-    r"(?-i:-\s*[A-Z][\w.]*(?:\s+[A-Z][\w.]*){0,3}\s*\(@\w+\)\s*[A-Z][a-z]+\s+\d{1,2},\s*\d{4})",
+    # (the leading dash is often missing in FAKE embeds: "... Donald J. Trump (@realDonaldTrump) December 31, 2017")
+    r"(?-i:(?:-\s*)?[A-Z][\w.]*(?:\s+[A-Z][\w.]*){0,3}\s*\(@\w+\)\s*[A-Z][a-z]+\s+\d{1,2},\s*\d{4})",
     # image / photo credits and outlet signatures
     r"featured image[^.\n]*",
     r"(?:photo|image|screenshot|screen capture|video screenshot)s?\s+(?:by|via|credit|courtesy of)[^.\n]*",
     r"getty images",
     r"21st century wire",
+    r"\bsource link\s*:?",
     r"\b(?:read more|continue reading|h/t|hat tip)\s*:?[^.\n]{0,80}",
     r"pic\.twitter\.com/\S+",
     r"https?://\S+",
@@ -80,6 +82,8 @@ _TITLE_TAGS = re.compile(
 )
 
 _GLUED_SENTENCE = re.compile(r"([a-z0-9\)\"])([.!?])([A-Z])")
+# "December 31, 2017Trump said": a year glued to the next sentence (20% of FAKE, ~0% of REAL)
+_GLUED_YEAR = re.compile(r"(\b(?:19|20)\d{2})([A-Z][a-z])")
 _APOSTROPHE = re.compile(r"'")
 _WHITESPACE = re.compile(r"\s+")
 # leftovers such as ". ." or ": -" after a cue was cut out of a sentence
@@ -92,6 +96,7 @@ def _normalise_typography(text: str) -> str:
     # so both classes tokenise the same way.
     text = _APOSTROPHE.sub(" ", text)
     # The FAKE scraper glued sentences together ("enough.Photo by"); split them.
+    text = _GLUED_YEAR.sub(r"\1 \2", text)
     return _GLUED_SENTENCE.sub(r"\1\2 \3", text)
 
 

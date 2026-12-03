@@ -4,7 +4,9 @@ If a model that only sees publisher fingerprints scores near the full model, the
 model's score is mostly measuring the fingerprint. The audit reports, on the same
 held-out split as the real model:
 
-* single-rule baselines ("contains (Reuters)", "starts with an ALL-CAPS dateline");
+* single-rule baselines: "contains (Reuters)", and "starts with a bare ALL-CAPS dateline
+  without an agency" (a negative control: REAL datelines always name Reuters, so this
+  rule carries no signal and should sit near the always-FAKE score);
 * a cue-only logistic regression on ~15 non-content features (markup, typography);
 * metadata-only baselines (the ``subject`` column, the publication date);
 * label-pure frequent tokens: words that appear in >=1% of documents and almost only
@@ -36,6 +38,8 @@ CUE_PATTERNS: dict[str, str] = {
     "curly_quotes": "[‘’“”]",
     "nbsp": " ",
     "glued_sentence": r"(?-i:[a-z][.!?][A-Z][a-z])",
+    "glued_year": r"(?-i:\b(?:19|20)\d{2}[A-Z][a-z])",
+    "source_link": r"\bsource link",
     "broken_contraction": r"\b(?:don|doesn|isn|wasn|didn|can|won|it|he|she|that)\s(?:t|s)\b",
     "featured_image": r"featured image",
     "credit_line": r"(?:photo|image)s?\s+(?:by|via|credit)",
@@ -109,14 +113,14 @@ def audit(train: pd.DataFrame, test: pd.DataFrame, text_col: str) -> dict:
     results['rule: no "(Reuters)" -> FAKE'] = _rule_metrics(
         y_test, ~t_text.str.contains(r"\(reuters\)", case=False, regex=True)
     )
-    results["rule: no ALL-CAPS dateline -> FAKE"] = _rule_metrics(
+    results["rule: no bare ALL-CAPS dateline (no agency) -> FAKE"] = _rule_metrics(
         y_test, ~t_text.str.contains(CUE_PATTERNS["caps_dateline"], regex=True)
     )
 
     cue_model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
     cue_model.fit(cue_features(train[text_col]), train["label"])
     p = cue_model.predict_proba(cue_features(t_text))[:, 1]
-    results["cue-only logistic regression (18 style features)"] = classification_metrics(y_test.to_numpy(), p)
+    results["cue-only logistic regression (20 style features)"] = classification_metrics(y_test.to_numpy(), p)
 
     subj = make_pipeline(OneHotEncoder(handle_unknown="ignore"), LogisticRegression(max_iter=1000))
     subj.fit(train[["subject"]], train["label"])

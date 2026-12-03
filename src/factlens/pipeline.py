@@ -359,7 +359,7 @@ def render_experiments_md(results: dict) -> str:
           "Platt-calibrated on out-of-fold training scores. Positive class = FAKE.\n\n## In-dataset test metrics\n\n",
           metrics_table({k: v["test"] for k, v in conds.items()}),
           "\n## Cue-only baselines on the same test split (macro-F1 / ROC-AUC)\n\n",
-          "| Setup | no-(Reuters) rule | no-CAPS-dateline rule | cue-only LR | subject only | date only |\n|---|---|---|---|---|---|\n"]
+          "| Setup | no-(Reuters) rule | no-bare-CAPS-dateline rule (control) | cue-only LR | subject only | date only |\n|---|---|---|---|---|---|\n"]
     for k, v in conds.items():
         b = list(v["cue_baselines"].values())
         md.append(f"| {k} | " + " | ".join(f"{_fmt(m['macro_f1'])} / {_fmt(m['roc_auc'])}" for m in b) + " |\n")

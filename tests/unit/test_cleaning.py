@@ -71,3 +71,14 @@ def test_cleaning_is_idempotent():
 def test_none_and_non_string_inputs():
     assert clean_text(None) == "" and build_document(None, None) == ""
     assert clean_text(123) == "123"
+
+
+def test_glued_year_and_handle_signature_without_dash_removed():
+    out = clean_text("Read it pic.twitter.com/x Donald J. Trump (@realDonaldTrump) December 31, 2017Trump s tweet was odd.")
+    assert "2017" not in out and "realdonaldtrump" not in out.lower()
+    assert out.endswith("Trump s tweet was odd")
+    assert clean_text("In 2016Officials met") == "In 2016 Officials met"
+
+
+def test_source_link_boilerplate_removed():
+    assert clean_text("Tax cuts are coming. Source link: today") == "Tax cuts are coming. today"
